@@ -1,0 +1,63 @@
+import java.util.Scanner;
+
+// this is class name
+class Movie {
+    String movieName;
+    int seats;
+    double pricePerTicket;
+
+    // Constructor
+    Movie(String movieName,int seats,double pricePerTicket) {
+        this.movieName = movieName;
+        this.seats = seats;
+        this.pricePerTicket = pricePerTicket;
+    }
+    
+    double calculateTotal() {
+        return seats * pricePerTicket;
+    }
+
+    void displayDetails() {
+        System.out.println("Movie Name  : " + movieName);
+        System.out.println("Number of seats: " + seats);
+        System.out.println("pricePerTicket :₹ " +pricePerTicket );
+        System.out.println("Total Amount   :₹ " + calculateTotal());
+        System.out.println("---------------------------");
+    }
+}
+
+//this is a Main class
+ class Main {
+ public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of bookings: ");
+        int n = sc.nextInt();
+
+        Movie[] bookings = new Movie[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for Booking " + (i + 1));
+
+            System.out.print("Movie Name: ");
+            String name = sc.nextLine();
+
+            sc.nextLine(); 
+            System.out.print("Number of seats: ");
+            int seats = sc.nextInt();
+
+            System.out.print("  Price per Ticket: ");
+            double price = sc.nextDouble();
+
+            bookings[i] = new Movie(name, seats, price);
+        }
+
+        System.out.println("\n---- Booking Details ----");
+        for (int i = 0; i < n; i++) {
+            bookings[i].displayDetails();
+        }
+
+        
+    }
+}
+

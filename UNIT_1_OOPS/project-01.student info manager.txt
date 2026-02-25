@@ -1,0 +1,71 @@
+import java.util.Scanner;
+
+class Student {
+    int id;
+    String name;
+    int age;
+    String course;
+
+    // Default constructor
+    Student() {
+        id = 0;
+        name = "";
+        age = 0;
+        course = "";
+    }
+
+    // Parameterized constructor
+    Student(int id, String name, int age, String course) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Course: " + course);
+        System.out.println("-------------------");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // clear buffer
+
+        Student[] students = new Student[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter details for Student " + (i + 1));
+
+            System.out.print("ID: ");
+            int id = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Age: ");
+            int age = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Course: ");
+            String course = sc.nextLine();
+
+            students[i] = new Student(id, name, age, course);
+        }
+
+        System.out.println("\n--- Student Information ---");
+        for (int i = 0; i < n; i++) {
+            students[i].display();
+        }
+
+        sc.close();
+    }
+}
